@@ -1,0 +1,445 @@
+.container {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  padding: 1.5rem 0 3rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  perspective: 1400px;
+}
+
+/* Floating top bar */
+.controlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.8rem;
+  z-index: 40;
+  flex-wrap: wrap;
+  padding: 0 1.5rem;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 1.1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 100px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.livePulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+  animation: pulse 1.8s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.7); opacity: 0.35; }
+}
+
+.miniProgressTrack {
+  width: 65px;
+  height: 3px;
+  background: rgba(15, 23, 42, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-left: 0.2rem;
+}
+
+.miniProgressFill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.8);
+  transition: width 0.08s linear;
+}
+
+/* Audio Control Group */
+.audioGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 100px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.25s ease;
+}
+
+.audioGroup:hover,
+.audioGroupActive {
+  border-color: rgba(255, 107, 0, 0.55);
+}
+
+.audioBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.audioBtnActive {
+  color: var(--color-accent) !important;
+  font-weight: 600;
+}
+
+.audioBtn:hover {
+  color: var(--color-white);
+}
+
+.volumeSliderWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-left: 0.4rem;
+  border-left: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.volumeSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 60px;
+  height: 4px;
+  background: rgba(15, 23, 42, 0.12);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+  cursor: pointer;
+}
+
+.volumeSlider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: none;
+  box-shadow: 0 0 8px var(--color-accent);
+  cursor: pointer;
+}
+
+.volumeLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-dim);
+  min-width: 28px;
+}
+
+/* 3D Viewport for Tobogan */
+.viewport3D {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  perspective-origin: 50% 55%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* Curved Glowing Tobogan Rail Track (Background decorative slide rail) */
+.toboganRail {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1100px;
+  max-width: 96vw;
+  height: 80px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.75;
+}
+
+/* Card Wrapper with 3D transforms */
+.cardWrapper {
+  position: absolute;
+  width: 310px;
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* The card box itself */
+.cardInner {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cardCenterActive .cardInner {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 107, 0, 0.35) !important;
+}
+
+.mediaWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+  overflow: hidden;
+}
+
+.video, .thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Center card highlight overlay */
+.playOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cardWrapper:hover .playOverlay,
+.cardCenterActive .playOverlay {
+  opacity: 1;
+}
+
+.playIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.7);
+  transform: scale(0.9);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cardWrapper:hover .playIcon {
+  transform: scale(1.08);
+}
+
+.clientBadge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 107, 0, 0.4);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  z-index: 10;
+}
+
+.audioStateBadge {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-accent-light);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  z-index: 10;
+}
+
+/* Card details */
+.cardInfo {
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: #1a1a1a;
+}
+
+.cardTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-dim);
+}
+
+.metaDot {
+  color: var(--color-accent);
+}
+
+/* Click to view badge on center card */
+.centerPrompt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  background: rgba(255, 107, 0, 0.08);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  border-radius: 8px;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.centerPrompt:hover {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Floating Navigation Buttons */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(30, 30, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.navBtn:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: 0 0 35px rgba(255, 107, 0, 0.65);
+}
+
+.prevBtn { left: 2rem; }
+.nextBtn { right: 2rem; }
+
+/* Slide pagination dots */
+.dotsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+  z-index: 30;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dotActive {
+  width: 28px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.6);
+}
+
+.dot:hover:not(.dotActive) {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .viewport3D {
+    height: 380px;
+  }
+  .cardWrapper {
+    width: 250px;
+  }
+  .navBtn {
+    width: 42px;
+    height: 42px;
+  }
+  .prevBtn { left: 0.6rem; }
+  .nextBtn { right: 0.6rem; }
+  .toboganRail {
+    width: 95%;
+  }
+  .volumeSliderWrap {
+    display: none;
+  }
+}

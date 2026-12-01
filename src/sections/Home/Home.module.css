@@ -1,0 +1,189 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 7.5rem var(--section-padding-x) 4rem;
+  text-align: center;
+}
+
+/* Three.js canvas - Planet / Orb centered in the middle */
+.threeContainer {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(720px, 95vw);
+  height: min(720px, 95vw);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+.threeScene { width: 100%; height: 100%; }
+
+/* Darker BG gradients with subtle orange tint */
+.bgGradient1 {
+  position: absolute;
+  top: -15%;
+  left: 30%;
+  transform: translateX(-50%);
+  width: 65vw;
+  height: 65vw;
+  background: radial-gradient(ellipse, rgba(255, 107, 0, 0.08) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bgGradient2 {
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(ellipse, rgba(37, 99, 235, 0.08) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grid lines for dark canvas */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Content centered */
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.lineBlue {
+  display: block;
+  height: 2px;
+  width: 45px;
+  background: #2563eb;
+  transform-origin: center;
+  flex-shrink: 0;
+}
+
+.lineOrange {
+  display: block;
+  height: 2px;
+  width: 45px;
+  background: var(--color-accent);
+  transform-origin: center;
+  flex-shrink: 0;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+/* Title */
+.title {
+  font-size: clamp(3rem, 7.5vw, 6.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+  perspective: 1000px;
+  text-align: center;
+  color: var(--color-white);
+}
+
+.titleAccent {
+  color: var(--color-accent) !important;
+}
+
+.desc {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  margin: 0 auto 2.25rem;
+  max-width: 58ch;
+  text-align: center;
+}
+
+/* CTAs */
+.ctas {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.4rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 25px rgba(255, 107, 0, 0.35);
+  letter-spacing: 0.02em;
+}
+.ctaPrimary:hover {
+  background: var(--color-accent-light);
+  box-shadow: 0 12px 35px rgba(255, 107, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Scroll indicator */
+.scrollIndicator {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  margin-top: 1.5rem;
+  z-index: 2;
+}
+
+.scrollText {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 6.5rem;
+  }
+}
