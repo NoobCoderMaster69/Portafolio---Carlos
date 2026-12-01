@@ -70,6 +70,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   src={project.videoUrl}
                   controls
                   autoPlay
+                  playsInline
                   preload="metadata"
                 />
               ) : (

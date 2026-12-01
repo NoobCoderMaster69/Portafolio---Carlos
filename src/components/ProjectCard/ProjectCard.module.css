@@ -12,7 +12,7 @@
 }
 .card:hover {
   border-color: var(--color-border-hover);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(255, 107, 0, 0.15);
+  box-shadow: var(--color-card-hover-shadow);
 }
 
 .thumbnail {
@@ -50,7 +50,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #111215;
+  color: #ffffff;
   box-shadow: 0 0 25px rgba(255, 107, 0, 0.6);
 }
 
@@ -121,7 +121,7 @@
   gap: 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--color-accent-light);
+  color: var(--color-accent-text);
   background: rgba(255, 107, 0, 0.12);
   border: 1px solid rgba(255, 107, 0, 0.28);
   padding: 0.15rem 0.5rem;
@@ -153,3 +153,17 @@
   transition: opacity 0.3s;
 }
 .card:hover .glow { opacity: 1; }
+
+@media (hover: none) {
+  .overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.45), transparent 60%);
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.75rem;
+  }
+  .playBtn {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -13,7 +13,6 @@
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--section-padding-x);
 }
 
 .header { margin-bottom: 4rem; }
@@ -92,7 +91,7 @@
   border-radius: 16px;
   padding: 1rem 1.25rem;
   text-align: center;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  box-shadow: var(--color-card-shadow);
 }
 .badgeNum {
   display: block;
@@ -192,7 +191,7 @@
   cursor: default;
   position: relative;
 }
-.toolCard:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.toolCard:hover { box-shadow: var(--color-card-shadow); }
 .toolPrimary { background: rgba(255, 107, 0,0.07); }
 .toolDot {
   width: 8px;
@@ -208,7 +207,7 @@
 .toolBadge {
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  color: var(--color-accent-light);
+  color: var(--color-accent-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.1rem 0.4rem;
@@ -217,10 +216,14 @@
 }
 
 @media (max-width: 900px) {
-  .mainGrid { grid-template-columns: 1fr; gap: 3rem; }
-  .avatarFrame { max-width: 400px; }
+  .header { margin-bottom: 2.25rem; }
+  .mainGrid { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 3rem; }
+  .avatarCol { max-width: 360px; width: 100%; margin: 0 auto; }
+  .avatarFrame { max-width: 100%; }
+  .badge { right: 0.75rem; bottom: -0.75rem; padding: 0.75rem 1rem; }
+  .badgeNum { font-size: 1.65rem; }
 }
 @media (max-width: 600px) {
   .statsRow { gap: 1.5rem; }
-  .toolsGrid { grid-template-columns: repeat(2, 1fr); }
+  .toolsGrid { grid-template-columns: 1fr; }
 }

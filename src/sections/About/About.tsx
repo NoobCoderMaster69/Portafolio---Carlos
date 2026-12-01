@@ -21,17 +21,20 @@ export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      // Parallax on avatar
-      gsap.to('.about-avatar', {
-        y: -60,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.5,
-        },
+      // Parallax on avatar only on desktop two-column layout
+      mm.add('(min-width: 901px)', () => {
+        gsap.to('.about-avatar', {
+          y: -60,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.5,
+          },
+        });
       });
 
       // Staggered text reveals
@@ -46,7 +49,10 @@ export default function About() {
         scrollTrigger: { trigger: '.tools-grid', start: 'top 85%', toggleActions: 'play none none reverse' },
       });
     }, sectionRef);
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      mm.revert();
+    };
   }, []);
 
   return (

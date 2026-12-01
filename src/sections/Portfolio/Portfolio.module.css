@@ -15,7 +15,6 @@
 .header {
   max-width: var(--container-max);
   margin: 0 auto 1.5rem;
-  padding: 0 var(--section-padding-x);
 }
 
 .labelRow {
@@ -70,7 +69,6 @@
 .paginationInfo {
   max-width: var(--container-max);
   margin: 0 auto 2rem;
-  padding: 0 var(--section-padding-x);
   display: flex;
   justify-content: flex-end;
 }
@@ -79,7 +77,7 @@
   font-size: 0.72rem;
   color: var(--color-text-dim);
   letter-spacing: 0.05em;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--color-surface);
   padding: 0.3rem 0.8rem;
   border-radius: 100px;
   border: 1px solid var(--color-border);
@@ -90,7 +88,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 1.5rem;
-  padding: 0 var(--section-padding-x);
   max-width: var(--container-max);
   margin: 0 auto 3.5rem;
 }
@@ -103,7 +100,6 @@
   gap: 0.75rem;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--section-padding-x);
   flex-wrap: wrap;
 }
 
@@ -171,14 +167,15 @@
 }
 .pageActive {
   background: var(--color-accent) !important;
-  color: #111215 !important;
+  color: var(--page-active-text) !important;
   border-color: var(--color-accent) !important;
   font-weight: 800;
   box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
 }
 
 @media (max-width: 600px) {
-  .grid { gap: 1rem; margin-bottom: 2.5rem; }
+  .paginationInfo { justify-content: flex-start; margin-bottom: 1.25rem; }
+  .grid { gap: 1.15rem; margin-bottom: 2.25rem; }
   .pagination { gap: 0.4rem; }
   .pageBtn { padding: 0.5rem 0.8rem; font-size: 0.78rem; }
   .arrowLabel { display: none; }

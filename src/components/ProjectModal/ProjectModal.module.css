@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.92);
+  background: var(--modal-backdrop);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
@@ -19,7 +19,7 @@
   width: 100%;
   max-width: 1060px;
   max-height: 88vh;
-  box-shadow: 0 40px 100px rgba(0,0,0,0.85);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.45);
   display: flex;
   flex-direction: row;
   overflow: hidden;
@@ -34,8 +34,8 @@
   height: 38px;
   border-radius: 50%;
   background: rgba(17, 18, 21, 0.85);
-  border: 1px solid rgba(255,255,255,0.15);
-  color: var(--color-white);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,7 +96,7 @@
   padding: 0.25rem 0.75rem;
   background: rgba(255, 107, 0, 0.14);
   border: 1px solid rgba(255, 107, 0, 0.3);
-  color: var(--color-accent-light);
+  color: var(--color-accent-text);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
@@ -135,8 +135,8 @@
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: #fff;
-  background: linear-gradient(135deg, rgba(255, 107, 0, 0.35), rgba(255, 140, 56, 0.25));
+  color: var(--editing-highlight-color);
+  background: var(--editing-highlight-bg);
   border: 1px solid rgba(255, 107, 0, 0.45);
   padding: 0.25rem 0.65rem;
   border-radius: 8px;

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { useTheme } from '../../context/ThemeContext';
 
 interface ThreeSceneProps {
   className?: string;
@@ -7,6 +8,12 @@ interface ThreeSceneProps {
 
 export default function ThreeScene({ className }: ThreeSceneProps) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  const materialsRef = useRef<{
+    pMat: THREE.PointsMaterial;
+    wireMat: THREE.MeshBasicMaterial;
+    octMat: THREE.MeshBasicMaterial;
+  } | null>(null);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -78,9 +85,16 @@ export default function ThreeScene({ className }: ThreeSceneProps) {
     }
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0xffe0cc, size: 0.03, transparent: true, opacity: 0.55 });
+    const pMat = new THREE.PointsMaterial({
+      color: theme === 'light' ? 0x2563eb : 0xffe0cc,
+      size: 0.032,
+      transparent: true,
+      opacity: theme === 'light' ? 0.5 : 0.55,
+    });
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
+
+    materialsRef.current = { pMat, wireMat, octMat };
 
     // Lighting
     const ambientLight = new THREE.AmbientLight(0xff6b00, 0.35);
@@ -143,10 +157,27 @@ export default function ThreeScene({ className }: ThreeSceneProps) {
       cancelAnimationFrame(frameId);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
+      materialsRef.current = null;
       mount.removeChild(renderer.domElement);
       renderer.dispose();
     };
   }, []);
+
+  useEffect(() => {
+    const mats = materialsRef.current;
+    if (!mats) return;
+    if (theme === 'light') {
+      mats.pMat.color.setHex(0x2563eb);
+      mats.pMat.opacity = 0.45;
+      mats.wireMat.opacity = 0.45;
+      mats.octMat.opacity = 0.65;
+    } else {
+      mats.pMat.color.setHex(0xffe0cc);
+      mats.pMat.opacity = 0.55;
+      mats.wireMat.opacity = 0.35;
+      mats.octMat.opacity = 0.55;
+    }
+  }, [theme]);
 
   return <div ref={mountRef} className={className} style={{ width: '100%', height: '100%' }} />;
 }

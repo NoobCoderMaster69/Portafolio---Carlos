@@ -1,7 +1,7 @@
 .section {
   position: relative;
   overflow: hidden;
-  padding: 6rem 0;
+  padding: var(--section-padding-y) 0;
 }
 
 /* Flag ribbon running across top of contact section */
@@ -83,6 +83,26 @@
   background: #ff6b00;
 }
 
+/* Top split: Titles on left, Orbiting Planet on right */
+.heroRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  align-items: center;
+  gap: 2.5rem;
+  margin-bottom: 2.8rem;
+}
+
+.heroTextCol {
+  min-width: 0;
+}
+
+.planetCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
 /* Heading */
 .heading {
   display: flex;
@@ -113,8 +133,8 @@
   font-size: 1.02rem;
   color: var(--color-text-muted);
   line-height: 1.75;
-  max-width: 62ch;
-  margin-bottom: 2.5rem;
+  max-width: 58ch;
+  margin-bottom: 0;
 }
 
 /* 4-Card Contact Grid */
@@ -142,7 +162,7 @@
 }
 
 .card:hover {
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  box-shadow: var(--color-card-hover-shadow);
 }
 
 .cardOrange:hover {
@@ -244,11 +264,11 @@
 }
 
 .cardValue {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--color-white);
   line-height: 1.35;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .cardDesc {
@@ -270,7 +290,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--subtle-btn-bg);
   border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 0.35rem 0.75rem;
@@ -282,8 +302,8 @@
 }
 
 .copyBtn:hover {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.2);
+  background: var(--subtle-btn-hover-bg);
+  border-color: var(--color-border-hover);
 }
 
 .actionPrompt {
@@ -325,12 +345,38 @@
   white-space: nowrap;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1120px) {
+  .contactGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .heroRow {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.2rem;
+  }
+}
+
+@media (max-width: 640px) {
   .contactGrid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .card {
+    padding: 1.35rem;
+  }
+  .headingWord:nth-child(2) {
+    padding-left: 1rem;
+  }
+  .outro {
+    gap: 0.75rem;
   }
   .outroText {
     white-space: normal;
     text-align: center;
+    font-size: 0.72rem;
   }
 }

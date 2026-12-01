@@ -96,7 +96,8 @@ export default function ToboganCarousel({
   }, []);
 
   const spacing = useMemo(() => {
-    if (windowWidth < 640) return 160;
+    if (windowWidth < 480) return 138;
+    if (windowWidth < 640) return 165;
     if (windowWidth < 1024) return 230;
     return 290;
   }, [windowWidth]);
@@ -177,6 +178,7 @@ export default function ToboganCarousel({
         if (playPromise !== undefined) {
           playPromise.catch(() => {
             vid.muted = true;
+            setIsMuted(true);
             vid.play().catch(() => {});
           });
         }
@@ -310,7 +312,7 @@ export default function ToboganCarousel({
         {/* Active Title + Countdown Progress Pill */}
         <div className={styles.statusPill}>
           <span className={styles.livePulse} />
-          <span>
+          <span className={styles.statusText}>
             {activeProject?.title}
             &nbsp;·&nbsp;
             {!isUserViewingCarousel
@@ -360,6 +362,9 @@ export default function ToboganCarousel({
                 if (isMuted) setIsMuted(false);
               }}
               className={styles.volumeSlider}
+              style={{
+                background: `linear-gradient(90deg, #2563eb 0%, #ff6b00 ${((volume - 0.05) / 0.3) * 100}%, rgba(148, 163, 184, 0.3) ${((volume - 0.05) / 0.3) * 100}%)`,
+              }}
               title={`Volumen: ${Math.round(volume * 100)}%`}
             />
             <span className={styles.volumeLabel}>{Math.round(volume * 100)}%</span>
@@ -376,6 +381,7 @@ export default function ToboganCarousel({
         onTouchStart={e => handlePointerDown(e.touches[0].clientX)}
         onTouchMove={e => handlePointerMove(e.touches[0].clientX)}
         onTouchEnd={handlePointerUp}
+        onTouchCancel={handlePointerUp}
       >
         {/* Glowing Decorative Tobogán Slide Rail */}
         <svg className={styles.toboganRail} viewBox="0 0 1000 120" fill="none">

@@ -62,15 +62,17 @@
   color: var(--color-text-muted);
   text-decoration: none;
   transition: all 0.2s ease;
-  padding: 0.35rem 0.65rem;
+  padding: 0.45rem 0.75rem;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.03);
+  background: var(--subtle-btn-bg);
   border: 1px solid var(--color-border);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .contactItem:hover {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.15);
+  background: var(--subtle-btn-hover-bg);
+  border-color: var(--color-border-hover);
 }
 
 .contactItemHighlight {
@@ -121,4 +123,24 @@
   border-color: var(--color-accent);
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 2.5rem var(--section-padding-x) 2rem;
+    gap: 1.75rem;
+  }
+  .contactLinks {
+    gap: 0.65rem;
+  }
+  .contactItem {
+    font-size: 0.76rem;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .bottom {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.5rem;
+  }
 }

@@ -15,7 +15,7 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || window.matchMedia('(hover: none)').matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width  - 0.5) * 10;
     const y = ((e.clientY - rect.top)  / rect.height - 0.5) * -10;

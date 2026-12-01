@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { FiSun, FiMoon } from 'react-icons/fi';
+import { useTheme } from '../../context/ThemeContext';
 import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
@@ -10,6 +12,7 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [active,   setActive]   = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -78,19 +81,34 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
-        <button className={styles.cta} onClick={() => scrollTo('contact')}>
-          Contáctame
-        </button>
+        {/* Right Actions: Theme toggle + CTA + Hamburger */}
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.themeToggle}
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+          >
+            {theme === 'dark' ? <FiSun size={17} /> : <FiMoon size={17} />}
+            <span className={styles.themeLabel}>
+              {theme === 'dark' ? 'Claro' : 'Oscuro'}
+            </span>
+          </button>
 
-        {/* Hamburger */}
-        <button
-          className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}
-          onClick={() => setMenuOpen(o => !o)}
-          aria-label="Toggle menu"
-        >
-          <span /><span /><span />
-        </button>
+          <button className={styles.cta} onClick={() => scrollTo('contact')}>
+            Contáctame
+          </button>
+
+          <button
+            className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}
+            onClick={() => setMenuOpen(o => !o)}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -116,6 +134,12 @@ export default function Navbar() {
                 {link.label}
               </motion.button>
             ))}
+            <button
+              className={styles.mobileCta}
+              onClick={() => scrollTo('contact')}
+            >
+              Contáctame
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,11 +1,13 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FiMail, FiPhone, FiArrowUpRight, FiCopy, FiCheck } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
-import { useState } from 'react';
 import { profile, ContactChannel } from '../../data/profile';
+import { projects, Project } from '../../data/projects';
+import { ContactOrbitPlanet } from '../../components/MotionElements';
+import ProjectModal from '../../components/ProjectModal';
 import styles from './Contact.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const getIcon = (type: ContactChannel['type']) => {
     switch (type) {
@@ -52,30 +55,39 @@ export default function Contact() {
       <div className={styles.bgGlow} />
 
       <div className={styles.container}>
-        {/* Label */}
-        <div className={styles.labelRow}>
-          <span className={`text-mono ${styles.sectionLabel}`}>04 / Contacto</span>
-        </div>
+        {/* Top split: Contact headings + 3D Orbiting Thumbnail Planet */}
+        <div className={styles.heroRow}>
+          <div className={styles.heroTextCol}>
+            {/* Label */}
+            <div className={styles.labelRow}>
+              <span className={`text-mono ${styles.sectionLabel}`}>04 / Contacto</span>
+            </div>
 
-        {/* Heading */}
-        <div className={`contact-heading ${styles.heading}`}>
-          {['Hablemos', 'de tu', 'proyecto'].map((word, i) => (
-            <span key={i} className={styles.headingWord}>
-              {word}
-            </span>
-          ))}
-        </div>
+            {/* Heading */}
+            <div className={`contact-heading ${styles.heading}`}>
+              {['Hablemos', 'de tu', 'proyecto'].map((word, i) => (
+                <span key={i} className={styles.headingWord}>
+                  {word}
+                </span>
+              ))}
+            </div>
 
-        {/* Intro text */}
-        <motion.p
-          className={styles.intro}
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          Disponible para proyectos de edición audiovisual, creación de contenido publicitario y redes sociales. Contáctame por cualquiera de mis canales oficiales:
-        </motion.p>
+            {/* Intro text */}
+            <motion.p
+              className={styles.intro}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              Disponible para proyectos de edición audiovisual, creación de contenido publicitario y redes sociales. Contáctame por cualquiera de mis canales oficiales:
+            </motion.p>
+          </div>
+
+          <div className={styles.planetCol}>
+            <ContactOrbitPlanet projects={projects} onSelectProject={setSelectedProject} />
+          </div>
+        </div>
 
         {/* 4 Official Contact Cards Grid */}
         <div className={`contact-grid ${styles.contactGrid}`}>
@@ -153,6 +165,8 @@ export default function Contact() {
           <div className={styles.outroLine} />
         </div>
       </div>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }
