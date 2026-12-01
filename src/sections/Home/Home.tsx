@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { FiArrowDown } from 'react-icons/fi';
 import gsap from 'gsap';
 import ThreeScene from '../../components/MotionElements/ThreeScene';
+import AnimatedGrid from '../../components/AnimatedGrid';
 import ToboganCarousel from '../../components/ToboganCarousel';
 import ProjectModal from '../../components/ProjectModal';
 import { profile } from '../../data/profile';
@@ -44,8 +45,8 @@ export default function Home() {
       <div className={styles.bgGradient1} />
       <div className={styles.bgGradient2} />
 
-      {/* Grid overlay */}
-      <div className={styles.grid} />
+      {/* Animated square grid fading only into the next section */}
+      <AnimatedGrid fade="bottom" />
 
       <div className={styles.content}>
         {/* Top label with dual-color flag lines */}

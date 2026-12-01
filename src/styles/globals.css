@@ -41,7 +41,8 @@
   --nav-scrolled-bg:        rgba(10, 10, 10, 0.92);
   --nav-scrolled-shadow:    0 4px 25px rgba(0, 0, 0, 0.3);
   --mobile-menu-bg:         rgba(16, 16, 16, 0.98);
-  --grid-line-color:        rgba(255, 255, 255, 0.025);
+  --grid-line-color:        rgba(255, 255, 255, 0.04);
+  --grid-accent-line:       rgba(255, 107, 0, 0.065);
   --pill-bg:                linear-gradient(135deg, rgba(17, 18, 24, 0.9), rgba(24, 24, 32, 0.88));
   --pill-shadow:            0 8px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 107, 0, 0.12);
   --audio-pill-bg:          linear-gradient(135deg, rgba(17, 18, 24, 0.9), rgba(22, 26, 38, 0.88));
@@ -110,7 +111,8 @@
   --nav-scrolled-bg:        rgba(248, 250, 252, 0.9);
   --nav-scrolled-shadow:    0 4px 25px rgba(15, 23, 42, 0.08);
   --mobile-menu-bg:         rgba(255, 255, 255, 0.98);
-  --grid-line-color:        rgba(15, 23, 42, 0.045);
+  --grid-line-color:        rgba(15, 23, 42, 0.055);
+  --grid-accent-line:       rgba(37, 99, 235, 0.08);
   --pill-bg:                linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95));
   --pill-shadow:            0 8px 24px rgba(15, 23, 42, 0.08), 0 0 16px rgba(255, 107, 0, 0.1);
   --audio-pill-bg:          linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(239, 246, 255, 0.95));
@@ -125,7 +127,7 @@
   --editing-highlight-bg:   linear-gradient(135deg, rgba(255, 107, 0, 0.14), rgba(255, 140, 56, 0.18));
   --editing-highlight-color:#c2410c;
   --page-active-text:       #ffffff;
-  --three-opacity:          0.72;
+  --three-opacity:          0.86;
 }
 
 /* ─── Reset ─────────────────────────────────────────────── */
@@ -139,6 +141,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -147,7 +150,7 @@ body {
   font-family: var(--font-body);
   font-weight: 300;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--transition-base), color var(--transition-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -218,6 +221,11 @@ button {
 .section {
   position: relative;
   padding: var(--section-padding-y) var(--section-padding-x);
+  overflow: hidden;
+}
+
+.lower-grid-zone {
+  position: relative;
   overflow: hidden;
 }
 

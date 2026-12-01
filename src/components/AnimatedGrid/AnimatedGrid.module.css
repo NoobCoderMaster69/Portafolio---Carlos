@@ -1,0 +1,100 @@
+.gridRoot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Fade only at bottom boundary (Home -> Portfolio); header & left/right stay solid */
+.fadeBottom {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 calc(100% - 140px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 calc(100% - 140px),
+    transparent 100%
+  );
+}
+
+/* Fade only at top (Portfolio -> About) and bottom (Contact -> Footer); left/right stay solid */
+.fadeBoth {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 140px,
+    #000 calc(100% - 140px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 140px,
+    #000 calc(100% - 140px),
+    transparent 100%
+  );
+}
+
+.verticalLines {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 240px);
+  background-image:
+    linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-accent-line) 1px, transparent 1px);
+  background-size: 60px 60px, 240px 240px;
+  will-change: transform, opacity;
+  animation:
+    verticalSlide 16s linear infinite,
+    lineBreath 6s ease-in-out infinite;
+}
+
+.horizontalLines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 240px);
+  background-image:
+    linear-gradient(var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(var(--grid-accent-line) 1px, transparent 1px);
+  background-size: 60px 60px, 240px 240px;
+  will-change: transform, opacity;
+  animation:
+    horizontalSlide 20s linear infinite,
+    lineBreath 7s ease-in-out -3s infinite;
+}
+
+@keyframes verticalSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-240px, 0, 0);
+  }
+}
+
+@keyframes horizontalSlide {
+  from {
+    transform: translate3d(0, -240px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lineBreath {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}

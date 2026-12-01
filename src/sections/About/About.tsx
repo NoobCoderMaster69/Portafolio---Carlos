@@ -10,11 +10,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SKILLS_CREATIVE = [
   'Edición y montaje dinámico',
+  'Motion graphics, títulos animados y transiciones visuales',
   'Ritmo audiovisual para redes sociales (Reels, TikTok, Shorts)',
-  'Diseño gráfico y recursos visuales con Canva',
+  'Ediciones gráficas y recursos visuales con Canva',
   'Subtitulado interactivo y efectos visuales en CapCut',
-  'Optimización y adaptación de formatos comerciales',
-  'Cortes de ritmo y sincronización musical',
+  'Integración de IA (Gemini) para guiones, ideas y apoyo creativo',
 ];
 
 export default function About() {
@@ -86,15 +86,6 @@ export default function About() {
                 />
                 <div className={styles.avatarOverlay} />
               </div>
-              {/* Floating badge */}
-              <motion.div
-                className={styles.badge}
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <span className={styles.badgeNum}>{profile.stats[0].value}</span>
-                <span className={styles.badgeLabel}>{profile.stats[0].label}</span>
-              </motion.div>
             </div>
           </div>
 
@@ -132,23 +123,40 @@ export default function About() {
 
         {/* Tools grid */}
         <div className={styles.toolsSection}>
-          <h3 className={`about-text-item ${styles.toolsTitle}`}>Herramientas y software</h3>
+          <div className={`about-text-item ${styles.toolsHeader}`}>
+            <h3 className={styles.toolsTitle}>Herramientas y software</h3>
+            <p className={styles.toolsSubtitle}>
+              Stack creativo para edición audiovisual, motion graphics, diseño en Canva y flujo asistido con IA.
+            </p>
+          </div>
           <div className={`tools-grid ${styles.toolsGrid}`}>
-            {profile.tools.map(tool => (
-              <motion.div
-                key={tool.name}
-                className={`tool-card ${styles.toolCard} ${tool.level === 'primary' ? styles.toolPrimary : ''}`}
-                whileHover={{ y: -4, borderColor: tool.color }}
-                transition={{ duration: 0.2 }}
-                style={{ ['--tool-color' as string]: tool.color } as any}
-              >
-                <div className={styles.toolDot} style={{ background: tool.color }} />
-                <span className={styles.toolName}>{tool.name}</span>
-                {tool.level === 'primary' && (
-                  <span className={styles.toolBadge}>Dominio</span>
-                )}
-              </motion.div>
-            ))}
+            {profile.tools.map(tool => {
+              const badgeText = tool.badge ?? (tool.level === 'primary' ? 'Dominio' : undefined);
+              return (
+                <motion.div
+                  key={tool.name}
+                  className={`tool-card ${styles.toolCard} ${tool.level === 'primary' ? styles.toolPrimary : ''}`}
+                  whileHover={{ y: -4, borderColor: tool.color }}
+                  transition={{ duration: 0.2 }}
+                  style={{ ['--tool-color' as string]: tool.color } as any}
+                >
+                  <div className={styles.toolTop}>
+                    <div className={styles.toolIdentity}>
+                      <div className={styles.toolDot} style={{ background: tool.color }} />
+                      <span className={styles.toolName}>{tool.name}</span>
+                    </div>
+                    {badgeText && (
+                      <span className={styles.toolBadge}>
+                        {badgeText}
+                      </span>
+                    )}
+                  </div>
+                  {tool.description && (
+                    <p className={styles.toolDesc}>{tool.description}</p>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

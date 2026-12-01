@@ -173,9 +173,17 @@
   box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
 }
 
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
 @media (max-width: 600px) {
   .paginationInfo { justify-content: flex-start; margin-bottom: 1.25rem; }
-  .grid { gap: 1.15rem; margin-bottom: 2.25rem; }
+  .grid { gap: 0.7rem; margin-bottom: 2.25rem; }
   .pagination { gap: 0.4rem; }
   .pageBtn { padding: 0.5rem 0.8rem; font-size: 0.78rem; }
   .arrowLabel { display: none; }

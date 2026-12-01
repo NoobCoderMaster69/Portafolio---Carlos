@@ -1,15 +1,19 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useTheme } from '../../context/ThemeContext';
+import { applyParticleTheme, createPlanetParticles } from './planetParticles';
 
 interface ThreeSceneProps {
   className?: string;
 }
 
+const PARTICLE_SIZES = { light: 0.13, dark: 0.065 };
+
 export default function ThreeScene({ className }: ThreeSceneProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
   const materialsRef = useRef<{
+    pGeo: THREE.BufferGeometry;
     pMat: THREE.PointsMaterial;
     wireMat: THREE.MeshBasicMaterial;
     octMat: THREE.MeshBasicMaterial;
@@ -28,7 +32,7 @@ export default function ThreeScene({ className }: ThreeSceneProps) {
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 
-    camera.position.z = 5;
+    camera.position.z = 7.2;
 
     // Materials - Flag Blue & Warm Orange
     const wireMat = new THREE.MeshBasicMaterial({
@@ -72,29 +76,16 @@ export default function ThreeScene({ className }: ThreeSceneProps) {
     ring2.rotation.y = Math.PI / 4;
     scene.add(ring2);
 
-    // Floating particles
-    const particleCount = 120;
-    const positions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi   = Math.acos(2 * Math.random() - 1);
-      const r     = 3.5 + Math.random() * 1.5;
-      positions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const pMat = new THREE.PointsMaterial({
-      color: theme === 'light' ? 0x2563eb : 0xffe0cc,
-      size: 0.032,
-      transparent: true,
-      opacity: theme === 'light' ? 0.5 : 0.55,
-    });
-    const particles = new THREE.Points(pGeo, pMat);
+    // Floating particles kept inside the camera frustum so nothing clips at canvas edges
+    const {
+      points: particles,
+      geometry: pGeo,
+      material: pMat,
+      spriteTexture,
+    } = createPlanetParticles(130, 2.25, 1.15, theme, PARTICLE_SIZES);
     scene.add(particles);
 
-    materialsRef.current = { pMat, wireMat, octMat };
+    materialsRef.current = { pGeo, pMat, wireMat, octMat };
 
     // Lighting
     const ambientLight = new THREE.AmbientLight(0xff6b00, 0.35);
@@ -158,6 +149,9 @@ export default function ThreeScene({ className }: ThreeSceneProps) {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       materialsRef.current = null;
+      pGeo.dispose();
+      pMat.dispose();
+      spriteTexture?.dispose();
       mount.removeChild(renderer.domElement);
       renderer.dispose();
     };
@@ -166,14 +160,11 @@ export default function ThreeScene({ className }: ThreeSceneProps) {
   useEffect(() => {
     const mats = materialsRef.current;
     if (!mats) return;
+    applyParticleTheme(mats.pGeo, mats.pMat, theme, PARTICLE_SIZES);
     if (theme === 'light') {
-      mats.pMat.color.setHex(0x2563eb);
-      mats.pMat.opacity = 0.45;
-      mats.wireMat.opacity = 0.45;
-      mats.octMat.opacity = 0.65;
+      mats.wireMat.opacity = 0.48;
+      mats.octMat.opacity = 0.68;
     } else {
-      mats.pMat.color.setHex(0xffe0cc);
-      mats.pMat.opacity = 0.55;
       mats.wireMat.opacity = 0.35;
       mats.octMat.opacity = 0.55;
     }

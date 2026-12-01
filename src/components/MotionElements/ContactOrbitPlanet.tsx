@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Project } from '../../data/projects';
 import { useTheme } from '../../context/ThemeContext';
+import { applyParticleTheme, createPlanetParticles } from './planetParticles';
 import styles from './ContactOrbitPlanet.module.css';
 
 interface ContactOrbitPlanetProps {
@@ -16,6 +17,7 @@ interface OrbitItem {
 }
 
 const ORBIT_RADII = [2.05, 2.38] as const;
+const CONTACT_PARTICLE_SIZES = { light: 0.115, dark: 0.055 };
 
 export default function ContactOrbitPlanet({ projects, onSelectProject }: ContactOrbitPlanetProps) {
   const { theme } = useTheme();
@@ -24,6 +26,7 @@ export default function ContactOrbitPlanet({ projects, onSelectProject }: Contac
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const isHoveringCardRef = useRef(false);
   const materialsRef = useRef<{
+    pGeo: THREE.BufferGeometry;
     pMat: THREE.PointsMaterial;
     wireMat: THREE.MeshBasicMaterial;
     octMat: THREE.MeshBasicMaterial;
@@ -133,28 +136,15 @@ export default function ContactOrbitPlanet({ projects, onSelectProject }: Contac
     ring1TiltX.add(ring1Mesh);
 
     // Ambient particles
-    const particleCount = 75;
-    const positions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 2.6 + Math.random() * 1.1;
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const pMat = new THREE.PointsMaterial({
-      color: theme === 'light' ? 0x2563eb : 0xffe0cc,
-      size: 0.028,
-      transparent: true,
-      opacity: theme === 'light' ? 0.45 : 0.5,
-    });
-    const particles = new THREE.Points(pGeo, pMat);
+    const {
+      points: particles,
+      geometry: pGeo,
+      material: pMat,
+      spriteTexture,
+    } = createPlanetParticles(85, 2.15, 0.95, theme, CONTACT_PARTICLE_SIZES);
     scene.add(particles);
 
-    materialsRef.current = { pMat, wireMat, octMat };
+    materialsRef.current = { pGeo, pMat, wireMat, octMat };
 
     // Lighting
     const ambientLight = new THREE.AmbientLight(0xff6b00, 0.38);
@@ -277,6 +267,7 @@ export default function ContactOrbitPlanet({ projects, onSelectProject }: Contac
       ring1Mat.dispose();
       pGeo.dispose();
       pMat.dispose();
+      spriteTexture?.dispose();
       materialsRef.current = null;
       renderer.dispose();
     };
@@ -285,14 +276,11 @@ export default function ContactOrbitPlanet({ projects, onSelectProject }: Contac
   useEffect(() => {
     const mats = materialsRef.current;
     if (!mats) return;
+    applyParticleTheme(mats.pGeo, mats.pMat, theme, CONTACT_PARTICLE_SIZES);
     if (theme === 'light') {
-      mats.pMat.color.setHex(0x2563eb);
-      mats.pMat.opacity = 0.45;
-      mats.wireMat.opacity = 0.48;
-      mats.octMat.opacity = 0.68;
+      mats.wireMat.opacity = 0.5;
+      mats.octMat.opacity = 0.7;
     } else {
-      mats.pMat.color.setHex(0xffe0cc);
-      mats.pMat.opacity = 0.5;
       mats.wireMat.opacity = 0.38;
       mats.octMat.opacity = 0.58;
     }

@@ -23,7 +23,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Intersection observer to highlight active section
+  // Intersection observer to highlight active section (works even for tall sections on mobile)
   useEffect(() => {
     const sections = NAV_LINKS.map(l => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
     const observer = new IntersectionObserver(
@@ -32,19 +32,34 @@ export default function Navbar() {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { threshold: 0.4 }
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
     );
     sections.forEach(s => observer.observe(s));
     return () => observer.disconnect();
   }, []);
 
   const scrollTo = useCallback((id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-      setMenuOpen(false);
+    const wasMenuOpen = menuOpen;
+    setMenuOpen(false);
+    setActive(id);
+
+    const performScroll = () => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const navOffset = id === 'home' ? 0 : 72;
+      const targetTop =
+        id === 'home'
+          ? 0
+          : Math.max(0, el.getBoundingClientRect().top + window.scrollY - navOffset);
+      window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    };
+
+    if (wasMenuOpen) {
+      window.setTimeout(performScroll, 60);
+    } else {
+      performScroll();
     }
-  }, []);
+  }, [menuOpen]);
 
   return (
     <motion.nav
@@ -55,7 +70,7 @@ export default function Navbar() {
     >
       <div className={styles.inner}>
         {/* Logo */}
-        <button className={styles.logo} onClick={() => scrollTo('home')}>
+        <button type="button" className={styles.logo} onClick={() => scrollTo('home')}>
           <span className={styles.logoDot} />
           <span className={styles.logoText}>Mi Portafolio</span>
         </button>
@@ -65,6 +80,7 @@ export default function Navbar() {
           {NAV_LINKS.map(link => (
             <li key={link.id}>
               <button
+                type="button"
                 className={`${styles.link} ${active === link.id ? styles.linkActive : ''}`}
                 onClick={() => scrollTo(link.id)}
               >
@@ -96,11 +112,12 @@ export default function Navbar() {
             </span>
           </button>
 
-          <button className={styles.cta} onClick={() => scrollTo('contact')}>
+          <button type="button" className={styles.cta} onClick={() => scrollTo('contact')}>
             Contáctame
           </button>
 
           <button
+            type="button"
             className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Toggle menu"
@@ -116,25 +133,27 @@ export default function Navbar() {
         {menuOpen && (
           <motion.div
             className={styles.mobileMenu}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
           >
             {NAV_LINKS.map((link, i) => (
               <motion.button
                 key={link.id}
+                type="button"
                 className={`${styles.mobileLink} ${active === link.id ? styles.mobileLinkActive : ''}`}
                 onClick={() => scrollTo(link.id)}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.07 }}
+                transition={{ delay: i * 0.05 }}
               >
                 <span className={styles.mobileIndex}>0{i + 1}</span>
                 {link.label}
               </motion.button>
             ))}
             <button
+              type="button"
               className={styles.mobileCta}
               onClick={() => scrollTo('contact')}
             >

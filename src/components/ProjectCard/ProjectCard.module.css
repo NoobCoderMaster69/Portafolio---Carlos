@@ -9,6 +9,7 @@
   transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .card:hover {
   border-color: var(--color-border-hover);
@@ -58,6 +59,10 @@
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0.2rem 0.65rem;
   background: rgba(17, 18, 21, 0.85);
   backdrop-filter: blur(8px);
@@ -76,6 +81,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
 }
 
 .title {
@@ -165,5 +171,62 @@
   .playBtn {
     width: 40px;
     height: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: 12px;
+  }
+  .clientTag {
+    top: 0.45rem;
+    left: 0.45rem;
+    max-width: calc(100% - 0.9rem);
+    padding: 0.14rem 0.45rem;
+    font-size: 0.56rem;
+  }
+  .overlay {
+    padding: 0.45rem;
+  }
+  .playBtn {
+    width: 32px;
+    height: 32px;
+  }
+  .playBtn svg {
+    width: 15px;
+    height: 15px;
+  }
+  .info {
+    padding: 0.65rem 0.7rem;
+  }
+  .title {
+    font-size: 0.84rem;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+  }
+  .desc {
+    font-size: 0.72rem;
+    line-height: 1.38;
+    margin-bottom: 0.45rem;
+  }
+  .meta {
+    gap: 0.35rem;
+    margin-bottom: 0.45rem;
+  }
+  .metaItem {
+    font-size: 0.6rem;
+    gap: 0.2rem;
+  }
+  .editingBadge {
+    font-size: 0.58rem;
+    padding: 0.12rem 0.38rem;
+    gap: 0.2rem;
+  }
+  .tags {
+    gap: 0.25rem;
+  }
+  .tag {
+    font-size: 0.58rem;
+    padding: 0.1rem 0.36rem;
   }
 }

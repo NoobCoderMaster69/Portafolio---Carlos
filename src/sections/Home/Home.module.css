@@ -13,11 +13,11 @@
 /* Three.js canvas - Planet / Orb centered in the middle */
 .threeContainer {
   position: absolute;
-  top: 38%;
+  top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(720px, 95vw);
-  height: min(720px, 95vw);
+  width: min(820px, 98vw);
+  height: min(820px, 98vw);
   pointer-events: none;
   z-index: 1;
   opacity: var(--three-opacity);
@@ -44,18 +44,6 @@
   width: 50vw;
   height: 50vw;
   background: radial-gradient(ellipse, rgba(37, 99, 235, 0.08) 0%, transparent 65%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Grid lines for canvas */
-.grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--grid-line-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px);
-  background-size: 60px 60px;
   pointer-events: none;
   z-index: 0;
 }
@@ -190,9 +178,9 @@
     min-height: auto;
   }
   .threeContainer {
-    top: 28%;
-    width: min(460px, 92vw);
-    height: min(460px, 92vw);
+    top: 32%;
+    width: min(500px, 98vw);
+    height: min(500px, 98vw);
   }
   .topRow {
     gap: 0.6rem;

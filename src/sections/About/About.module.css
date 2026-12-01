@@ -11,6 +11,8 @@
 }
 
 .container {
+  position: relative;
+  z-index: 2;
   max-width: var(--container-max);
   margin: 0 auto;
 }
@@ -168,41 +170,67 @@
 
 /* Tools */
 .toolsSection { margin-top: 1rem; }
-.toolsTitle {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-white);
+.toolsHeader {
   margin-bottom: 1.5rem;
+}
+.toolsTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.4rem;
+}
+.toolsSubtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  max-width: 60ch;
 }
 .toolsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.9rem;
 }
 .toolCard {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.05rem 1.15rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 14px;
   transition: border-color 0.25s, box-shadow 0.25s;
   cursor: default;
   position: relative;
 }
 .toolCard:hover { box-shadow: var(--color-card-shadow); }
-.toolPrimary { background: rgba(255, 107, 0,0.07); }
+.toolPrimary { background: rgba(255, 107, 0,0.06); }
+.toolTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.toolIdentity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
 .toolDot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 .toolName {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+.toolDesc {
   font-size: 0.82rem;
-  color: var(--color-text);
-  flex: 1;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  max-width: 100%;
 }
 .toolBadge {
   font-family: var(--font-mono);
@@ -210,9 +238,11 @@
   color: var(--color-accent-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.1rem 0.4rem;
+  padding: 0.16rem 0.48rem;
   background: rgba(255, 107, 0,0.15);
-  border-radius: 4px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  font-weight: 600;
 }
 
 @media (max-width: 900px) {

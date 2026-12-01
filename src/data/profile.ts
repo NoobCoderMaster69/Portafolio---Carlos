@@ -14,6 +14,8 @@ export interface Tool {
   icon: string;
   level: 'primary' | 'secondary';
   color: string;
+  badge?: string;
+  description?: string;
 }
 
 export const profile = {
@@ -72,10 +74,54 @@ Con enfoque en ritmo, narrativa visual, subtítulos llamativos y montaje optimiz
     },
   ] as ContactChannel[],
   tools: [
-    { name: 'CapCut (Nivel Intermedio)', icon: 'capcut', level: 'primary', color: '#00D2FF' },
-    { name: 'Canva', icon: 'canva', level: 'primary', color: '#00C4CC' },
+    {
+      name: 'CapCut',
+      icon: 'capcut',
+      level: 'primary',
+      color: '#00D2FF',
+      badge: 'Dominio',
+      description: 'Edición y montaje dinámico, ritmo visual, efectos y subtitulado interactivo.',
+    },
+    {
+      name: 'Canva',
+      icon: 'canva',
+      level: 'primary',
+      color: '#00C4CC',
+      badge: 'Dominio',
+      description: 'Ediciones gráficas, portadas, piezas publicitarias y recursos visuales animados.',
+    },
+    {
+      name: 'Motion Graphics',
+      icon: 'motion',
+      level: 'primary',
+      color: '#ff6b00',
+      badge: 'Especialidad',
+      description: 'Animación de textos, títulos dinámicos, transiciones y gráficos en movimiento.',
+    },
+    {
+      name: 'Inteligencia Artificial (Gemini)',
+      icon: 'ai',
+      level: 'primary',
+      color: '#3b82f6',
+      badge: 'Flujo IA',
+      description: 'Uso de Gemini y herramientas de IA para guiones, ideas creativas y apoyo visual.',
+    },
+    {
+      name: 'Diseño de Ritmo y SFX',
+      icon: 'audio',
+      level: 'secondary',
+      color: '#10b981',
+      badge: 'Audio',
+      description: 'Sincronización musical, cortes al beat y efectos de sonido para mayor retención.',
+    },
+    {
+      name: 'Formatos Digitales',
+      icon: 'formats',
+      level: 'secondary',
+      color: '#a855f7',
+      badge: 'Redes',
+      description: 'Adaptación optimizada para Reels, TikTok, YouTube Shorts y pautas comerciales.',
+    },
   ] as Tool[],
-  stats: [
-    { label: 'Proyectos', value: '33' },
-  ],
+  stats: [] as { label: string; value: string }[],
 };
